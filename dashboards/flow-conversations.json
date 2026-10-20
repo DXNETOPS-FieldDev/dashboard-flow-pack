@@ -83,11 +83,11 @@
           "links": [
             {
               "title": "Filter dashboard by protocol ${__data.fields.Protocol}",
-              "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
             },
             {
               "title": "Analyze patterns for protocol ${__data.fields.Protocol}",
-              "url": "/d/dp-flow-protocol-analysis/protocol-analysis?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+              "url": "/d/dp-flow-protocol-analysis/protocol-analysis?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
             }
           ],
           "mappings": [],
@@ -174,7 +174,7 @@
           "links": [
             {
               "title": "Filter dashboard by IP address ${__data.fields.SourceIP}",
-              "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Host=${__data.fields.SourceIP}"
+              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
             }
           ],
           "mappings": [],
@@ -323,16 +323,15 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Conversation ID"
+              "options": "Conversation"
             },
             "properties": [
               {
                 "id": "links",
                 "value": [
                   {
-                    "targetBlank": false,
-                    "title": "Show traffic trend for conversation ${__data.fields[\"Conversation ID\"]}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_InternalConversationID=${__data.fields[\"Conversation ID\"]}&var-_InternalDeviceID=${__data.fields.DeviceID}&var-_InternalDeviceName=${__data.fields.Device}&var-_InternalSourceIP=${__data.fields[\"Source IP\"]}&var-_InternalSourcePort=${__data.fields[\"Source Port\"]}&var-_InternalDestinationIP=${__data.fields[\"Destination IP\"]}&var-_InternalDestinationPort=${__data.fields[\"Destination Port\"]}"
+                    "title": "Show traffic trend for ${__data.fields.Conversation}",
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&${_Host:queryparam}&${_SourceIP:queryparam}&${_SourcePort:queryparam}&${_DestinationIP:queryparam}&${_DestinationPort:queryparam}&${_Protocol:queryparam}&${_ToS:queryparam}&${_DeviceItemID:queryparam}&var-_Conversation=${__data.fields[\"Conversation ID\"]}&var-_Selection=Selected%20conversation"
                   }
                 ]
               }
@@ -349,7 +348,7 @@
                 "value": [
                   {
                     "title": "Filter dashboard by Source IP ${__data.fields[\"Source IP\"]}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_SourceIP=${__data.fields[\"Source IP\"]}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_SourceIP=${__data.fields[\"Source IP\"]}"
                   }
                 ]
               }
@@ -366,7 +365,7 @@
                 "value": [
                   {
                     "title": "Filter dashboard by Destination IP ${__data.fields[\"Destination IP\"]}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_DestinationIP=${__data.fields[\"Destination IP\"]}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_DestinationIP=${__data.fields[\"Destination IP\"]}"
                   }
                 ]
               }
@@ -383,7 +382,7 @@
                 "value": [
                   {
                     "title": "Filter dashboard by Source Port ${__data.fields[\"Source Port\"]}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_SourcePort=${__data.fields[\"Source Port\"]}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_SourcePort=${__data.fields[\"Source Port\"]}"
                   }
                 ]
               }
@@ -400,7 +399,7 @@
                 "value": [
                   {
                     "title": "Filter dashboard by Destination Port ${__data.fields[\"Destination Port\"]}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_DestinationPort=${__data.fields[\"Destination Port\"]}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_DestinationPort=${__data.fields[\"Destination Port\"]}"
                   }
                 ]
               }
@@ -417,11 +416,11 @@
                 "value": [
                   {
                     "title": "Filter dashboard by Protocol ${__data.fields.Protocol}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
                   },
                   {
                     "title": "Analyze patterns for Protocol ${__data.fields.Protocol}",
-                    "url": "/d/dp-flow-protocol-analysis/protocol-analysis?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+                    "url": "/d/dp-flow-protocol-analysis/protocol-analysis?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
                   }
                 ]
               }
@@ -438,7 +437,7 @@
                 "value": [
                   {
                     "title": "Filter dashboard by Device ${__data.fields.Device}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_DeviceItemID=${__data.fields[\"DeviceID\"]}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_DeviceItemID=${__data.fields[\"DeviceID\"]}"
                   },
                   {
                     "targetBlank": true,
@@ -472,7 +471,7 @@
                 "value": [
                   {
                     "title": "Filter dashboard by ToS ${__data.fields.ToS}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_ToS=${__data.fields.ToS}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields.ToS}"
                   }
                 ]
               }
@@ -481,7 +480,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Conversation ID"
+              "options": "Conversation"
             },
             "properties": [
               {
@@ -494,6 +493,18 @@
             "matcher": {
               "id": "byName",
               "options": "ItemID"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Conversation ID"
             },
             "properties": [
               {
@@ -541,7 +552,14 @@
           "url_options": {
             "data": "",
             "method": "GET"
-          }
+          },
+          "computed_columns": [
+            {
+              "selector": "SourceIP + (SourcePort == '65536' || SourcePort == '0' ? '' : ':' + SourcePort) + ' → ' + DestinationIP + (DestinationPort == '65536' || DestinationPort == '0' ? '' : ':' + DestinationPort) + ' (' + Protocol + ')'",
+              "text": "Conversation",
+              "type": "string"
+            }
+          ]
         }
       ],
       "title": "Top ${_Top} Conversation by volume",
@@ -607,7 +625,7 @@
               "DeviceItemID": 13,
               "EndTime": 3,
               "From": 2,
-              "ID": 0,
+              "ID": 14,
               "Protocol": 8,
               "SourceIP": 6,
               "SourcePort": 7,
@@ -615,7 +633,8 @@
               "To": 4,
               "TotalBytes": 12,
               "TypeOfService": 9,
-              "flowdevice/Name": 5
+              "flowdevice/Name": 5,
+              "Conversation": 0
             },
             "renameByName": {
               "DestinationIP": "Destination IP",
@@ -643,7 +662,7 @@
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${DS_PC_ODATA4}"
       },
-      "description": "Traffic trend for selected conversations",
+      "description": "Traffic trend for one conversation. Opens on the busiest conversation that matches the filters above. Click a conversation name in the table to show it here; use the panel link \"Back to busiest conversation\" to reset.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -741,14 +760,14 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$select=Timestamp,Bytes&$filter=(ID eq '${_InternalConversationID}') and (DeviceItemID eq ${_InternalDeviceID}) and (SourceIP eq '${_InternalSourceIP}') and (DestinationIP eq '${_InternalDestinationIP}')&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$select=Timestamp,Bytes&$filter=(ID eq '${_Conversation}')&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
           }
         }
       ],
-      "title": "Conversation ${_InternalConversationID} (${_InternalSourceIP}:${_InternalSourcePort} => ${_InternalDestinationIP}:${_InternalDestinationPort}) on device ${_InternalDeviceName}",
+      "title": "${_Selection}: ${_Conversation:text}",
       "transformations": [
         {
           "id": "calculateField",
@@ -789,7 +808,13 @@
           }
         }
       ],
-      "type": "timeseries"
+      "type": "timeseries",
+      "links": [
+        {
+          "title": "Back to busiest conversation",
+          "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&${_Host:queryparam}&${_SourceIP:queryparam}&${_SourcePort:queryparam}&${_DestinationIP:queryparam}&${_DestinationPort:queryparam}&${_Protocol:queryparam}&${_ToS:queryparam}&${_DeviceItemID:queryparam}&var-_Conversation=${_Busiest}&var-_Selection=Busiest%20conversation%20%28default%29"
+        }
+      ]
     }
   ],
   "preload": false,
@@ -855,7 +880,8 @@
         "refresh": 2,
         "regex": "",
         "regexApplyTo": "value",
-        "type": "query"
+        "type": "query",
+        "allValue": "'-') or (SourceIP ne '-'"
       },
       {
         "allowCustomValue": false,
@@ -910,7 +936,8 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 3,
-        "type": "query"
+        "type": "query",
+        "allValue": "'-') or (SourceIP ne '-'"
       },
       {
         "allowCustomValue": false,
@@ -965,7 +992,8 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 3,
-        "type": "query"
+        "type": "query",
+        "allValue": "-1) or (SourcePort ne -1"
       },
       {
         "allowCustomValue": false,
@@ -1020,7 +1048,8 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 3,
-        "type": "query"
+        "type": "query",
+        "allValue": "'-') or (DestinationIP ne '-'"
       },
       {
         "allowCustomValue": false,
@@ -1075,7 +1104,8 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 3,
-        "type": "query"
+        "type": "query",
+        "allValue": "-1) or (DestinationPort ne -1"
       },
       {
         "allowCustomValue": false,
@@ -1131,7 +1161,8 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 2,
-        "type": "query"
+        "type": "query",
+        "allValue": "'-') or (Protocol ne '-'"
       },
       {
         "allowCustomValue": false,
@@ -1186,7 +1217,8 @@
         "refresh": 2,
         "regex": "",
         "regexApplyTo": "value",
-        "type": "query"
+        "type": "query",
+        "allValue": "-1) or (TypeOfService ne -1"
       },
       {
         "allowCustomValue": false,
@@ -1241,7 +1273,8 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 3,
-        "type": "query"
+        "type": "query",
+        "allValue": "-1) or (flowdevice/ID ne -1"
       },
       {
         "current": {
@@ -1286,128 +1319,165 @@
         ]
       },
       {
-        "current": {
-          "selected": true,
-          "text": "0",
-          "value": "0"
-        },
+        "name": "_Conversation",
+        "label": "Conversation",
+        "type": "query",
         "hide": 2,
-        "name": "_InternalDeviceID",
-        "options": [
-          {
-            "selected": true,
-            "text": "0",
-            "value": "0"
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "",
+            "type": "csv",
+            "source": "url",
+            "parser": "backend",
+            "format": "table",
+            "root_selector": "",
+            "filters": [],
+            "url": "/flowconversationmfs?$apply=groupby((ID,DeviceItemID,SourceIP,SourcePort,DestinationIP,DestinationPort,Protocol,TypeOfService),aggregate(Timestamp with min as StartTime,Timestamp with max as EndTime,Bytes with sum as TotalBytes))&$filter=((SourceIP in (${_Host:singlequote})) or (DestinationIP in (${_Host:singlequote}))) and (SourceIP in (${_SourceIP:singlequote})) and (SourcePort in (${_SourcePort:csv})) and (DestinationIP in (${_DestinationIP:singlequote})) and (DestinationPort in (${_DestinationPort:csv})) and (Protocol in (${_Protocol:singlequote})) and (TypeOfService in (${_ToS:csv})) and (flowdevice/ID in (${_DeviceItemID:csv}))&$expand=flowdevice($select=Name,GlobalID)&$top=${_Top}&resolution=Auto&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}&$format=text/csv&$orderby=TotalBytes desc",
+            "url_options": {
+              "method": "GET",
+              "data": ""
+            },
+            "columns": [
+              {
+                "selector": "ID",
+                "text": "__value",
+                "type": "string"
+              },
+              {
+                "selector": "SourceIP",
+                "text": "SourceIP",
+                "type": "string"
+              },
+              {
+                "selector": "SourcePort",
+                "text": "SourcePort",
+                "type": "string"
+              },
+              {
+                "selector": "DestinationIP",
+                "text": "DestinationIP",
+                "type": "string"
+              },
+              {
+                "selector": "DestinationPort",
+                "text": "DestinationPort",
+                "type": "string"
+              },
+              {
+                "selector": "Protocol",
+                "text": "Protocol",
+                "type": "string"
+              }
+            ],
+            "computed_columns": [
+              {
+                "selector": "SourceIP + (SourcePort == '65536' || SourcePort == '0' ? '' : ':' + SourcePort) + ' → ' + DestinationIP + (DestinationPort == '65536' || DestinationPort == '0' ? '' : ':' + DestinationPort) + ' (' + Protocol + ')'",
+                "text": "__text",
+                "type": "string"
+              }
+            ]
           }
-        ],
-        "query": "0",
-        "type": "textbox"
+        },
+        "refresh": 2,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "includeAll": false,
+        "multi": false,
+        "regex": "",
+        "definition": ""
       },
       {
-        "current": {
-          "selected": true,
-          "text": "none",
-          "value": "none"
-        },
+        "name": "_Busiest",
+        "label": "Busiest conversation",
+        "type": "query",
         "hide": 2,
-        "name": "_InternalDeviceName",
-        "options": [
-          {
-            "selected": true,
-            "text": "none",
-            "value": "none"
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_PC_ODATA4}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "",
+            "type": "csv",
+            "source": "url",
+            "parser": "backend",
+            "format": "table",
+            "root_selector": "",
+            "filters": [],
+            "url": "/flowconversationmfs?$apply=groupby((ID,DeviceItemID,SourceIP,SourcePort,DestinationIP,DestinationPort,Protocol,TypeOfService),aggregate(Timestamp with min as StartTime,Timestamp with max as EndTime,Bytes with sum as TotalBytes))&$filter=((SourceIP in (${_Host:singlequote})) or (DestinationIP in (${_Host:singlequote}))) and (SourceIP in (${_SourceIP:singlequote})) and (SourcePort in (${_SourcePort:csv})) and (DestinationIP in (${_DestinationIP:singlequote})) and (DestinationPort in (${_DestinationPort:csv})) and (Protocol in (${_Protocol:singlequote})) and (TypeOfService in (${_ToS:csv})) and (flowdevice/ID in (${_DeviceItemID:csv}))&$expand=flowdevice($select=Name,GlobalID)&$top=1&resolution=Auto&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}&$format=text/csv&$orderby=TotalBytes desc",
+            "url_options": {
+              "method": "GET",
+              "data": ""
+            },
+            "columns": [
+              {
+                "selector": "ID",
+                "text": "__value",
+                "type": "string"
+              },
+              {
+                "selector": "SourceIP",
+                "text": "SourceIP",
+                "type": "string"
+              },
+              {
+                "selector": "SourcePort",
+                "text": "SourcePort",
+                "type": "string"
+              },
+              {
+                "selector": "DestinationIP",
+                "text": "DestinationIP",
+                "type": "string"
+              },
+              {
+                "selector": "DestinationPort",
+                "text": "DestinationPort",
+                "type": "string"
+              },
+              {
+                "selector": "Protocol",
+                "text": "Protocol",
+                "type": "string"
+              }
+            ],
+            "computed_columns": [
+              {
+                "selector": "SourceIP + (SourcePort == '65536' || SourcePort == '0' ? '' : ':' + SourcePort) + ' → ' + DestinationIP + (DestinationPort == '65536' || DestinationPort == '0' ? '' : ':' + DestinationPort) + ' (' + Protocol + ')'",
+                "text": "__text",
+                "type": "string"
+              }
+            ]
           }
-        ],
-        "query": "none",
-        "type": "textbox"
+        },
+        "refresh": 2,
+        "sort": 0,
+        "current": {},
+        "options": [],
+        "includeAll": false,
+        "multi": false,
+        "regex": "",
+        "definition": ""
       },
       {
-        "current": {
-          "selected": true,
-          "text": "0",
-          "value": "0"
-        },
+        "name": "_Selection",
+        "label": "Selection",
+        "type": "textbox",
         "hide": 2,
-        "name": "_InternalConversationID",
-        "options": [
-          {
-            "selected": true,
-            "text": "0",
-            "value": "0"
-          }
-        ],
-        "query": "0",
-        "type": "textbox"
-      },
-      {
+        "query": "Busiest conversation (default)",
         "current": {
-          "selected": true,
-          "text": "0",
-          "value": "0"
-        },
-        "hide": 2,
-        "name": "_InternalSourceIP",
-        "options": [
-          {
-            "selected": true,
-            "text": "0",
-            "value": "0"
-          }
-        ],
-        "query": "0",
-        "type": "textbox"
-      },
-      {
-        "current": {
-          "text": "80",
-          "value": "80"
-        },
-        "hide": 2,
-        "name": "_InternalSourcePort",
-        "options": [
-          {
-            "selected": true,
-            "text": "80",
-            "value": "80"
-          }
-        ],
-        "query": "80",
-        "type": "textbox"
-      },
-      {
-        "current": {
-          "selected": true,
-          "text": "0",
-          "value": "0"
-        },
-        "hide": 2,
-        "name": "_InternalDestinationIP",
-        "options": [
-          {
-            "selected": true,
-            "text": "0",
-            "value": "0"
-          }
-        ],
-        "query": "0",
-        "type": "textbox"
-      },
-      {
-        "current": {
-          "text": "65536",
-          "value": "65536"
-        },
-        "hide": 2,
-        "name": "_InternalDestinationPort",
-        "options": [
-          {
-            "selected": true,
-            "text": "65536",
-            "value": "65536"
-          }
-        ],
-        "query": "65536",
-        "type": "textbox"
+          "text": "Busiest conversation (default)",
+          "value": "Busiest conversation (default)"
+        }
       },
       {
         "name": "pc_url",

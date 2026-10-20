@@ -77,7 +77,7 @@
           "links": [
             {
               "title": "View Conversations for client IP address ${__data.fields.SourceIP}",
-              "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Host=${__data.fields.SourceIP}"
+              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
             }
           ],
           "mappings": []
@@ -337,7 +337,7 @@
                 "value": [
                   {
                     "title": "View Conversations for client IP address ${__data.fields.SourceIP}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Host=${__data.fields.SourceIP}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
                   }
                 ]
               }
@@ -457,7 +457,7 @@
                 "value": [
                   {
                     "title": "View Conversations for server IP address ${__data.fields.SourceIP}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Host=${__data.fields.SourceIP}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
                   }
                 ]
               }

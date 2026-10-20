@@ -77,11 +77,11 @@
           "links": [
             {
               "title": "View Conversations for Protocol ${__data.fields.Protocol} ",
-              "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
             },
             {
               "title": "Analyze patterns for Protocol ${__data.fields.Protocol}",
-              "url": "/d/dp-flow-protocol-analysis/protocol-analysis?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+              "url": "/d/dp-flow-protocol-analysis/protocol-analysis?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
             }
           ],
           "mappings": [],
@@ -176,7 +176,7 @@
           "links": [
             {
               "title": "View Conversations for ${__data.fields.SourceIP}",
-              "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Host=${__data.fields.SourceIP}"
+              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
             }
           ],
           "mappings": [],
@@ -270,7 +270,7 @@
           "links": [
             {
               "title": "View Conversations for type of service ${__data.fields.TypeOfService}",
-              "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
+              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
             }
           ],
           "mappings": []
@@ -444,7 +444,7 @@
                 "value": [
                   {
                     "title": "View Conversations for ${__data.fields.Protocol} protocol",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
                   }
                 ]
               }
@@ -591,7 +591,7 @@
                 "value": [
                   {
                     "title": "View Conversations for ${__data.fields.SourceIP}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_Host=${__data.fields.SourceIP}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
                   }
                 ]
               }
@@ -751,7 +751,7 @@
                 "value": [
                   {
                     "title": "View Conversations for type of service ${__data.fields.TypeOfService}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
                   }
                 ]
               }

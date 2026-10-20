@@ -4,7 +4,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [dashboard-factory](https://github.com/DXNETOPS-FieldDev/dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.0.3 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.1.0 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -29,7 +29,7 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | Version |
 |---|---|
-| Pack | 1.0.3 |
+| Pack | 1.1.0 |
 | DX NetOps | 25.4.12 |
 | Grafana | 12.4.2 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 |
@@ -75,8 +75,8 @@ Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and 
 if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
 
 ```sh
-# This version (v1.0.3): download the release zip, then import the extracted folder
-unzip dashboard-flow-pack-v1.0.3.zip
+# This version (v1.1.0): download the release zip, then import the extracted folder
+unzip dashboard-flow-pack-v1.1.0.zip
 DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
   dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
 

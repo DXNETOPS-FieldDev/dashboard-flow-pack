@@ -217,7 +217,7 @@
                 "value": [
                   {
                     "title": "View Conversations exported by device ${__data.fields.Device}",
-                    "url": "/d/dp-flow-conversations/conversations?timezone=browser&var-_DeviceItemID=${__data.fields.DeviceItemID}"
+                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_DeviceItemID=${__data.fields.DeviceItemID}"
                   },
                   {
                     "targetBlank": true,
