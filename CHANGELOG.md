@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-10-20
+
+- Flow Conversations guide: describes the new filters, conversation names and trend panel; removes the outdated "Known limitation".
+- Built from netops-dashboard-studio `fc4187b`.
+- Dashboards: Flow Overview, Flow Top Talkers, Flow Protocol Analysis, Flow Conversations, Flow Device Statistics, Flow Interface.
+- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
+
 ## 1.1.0 — 2026-10-20
 
 - Flow Conversations: conversations are shown by name (source → destination:port (protocol)) instead of an internal ID.
@@ -7,8 +14,7 @@
 - Flow Conversations: the trend panel opens on the busiest conversation and says so; click a conversation to show it, and use "Back to busiest conversation" on the panel to reset.
 - Links between dashboards keep the time range you are looking at.
 - Built from netops-dashboard-studio `fc4187b`.
-- Dashboards: Flow Overview, Flow Top Talkers, Flow Protocol Analysis, Flow Conversations, Flow Device Statistics, Flow Interface.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
+- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0.
 
 ## 1.0.3 — 2026-10-20
 

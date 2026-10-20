@@ -28,18 +28,16 @@ the specific conversation(s).
 | Top Conversations by volume (table) | Individual conversations, filterable, sortable |
 | Conversation detail (latency/loss/jitter) | Time series for one selected conversation |
 
-## ⚠️ Known limitation — read before relying on the top 3 panels
+## Using the dashboard
 
-**The 8 filters are ANDed together, and each defaults to "All."** In practice this means all
-eight need to be pinned to specific values simultaneously before the Top Protocols / Top
-Talkers / Top Conversations panels show anything — leaving even one on "All" (the default)
-returns an empty result, not "everything." This is *not* a crash and *not* garbage data — you
-will see an honest, empty "No data," never an error — but it means these three panels don't
-work as "narrow one filter at a time," which is the natural way to use them.
-
-**The conversation-detail panel at the bottom is unaffected** and works as expected once you
-have a specific conversation's identifiers (typically reached by clicking through from one of
-this dashboard's own tables, or from Flow Overview/Top Talkers).
+- **Filters:** every filter starts at **All**, which means no filter. Narrow by any combination; the
+  pie charts and the table follow.
+- **Conversations** are listed by name: `source → destination:port (protocol)`. A source or
+  destination port is left out when Performance Center reports it as unknown.
+- **Conversation trend (bottom panel):** opens on the **busiest conversation** that matches your
+  filters, and its title says *Busiest conversation (default)*. Click a conversation name in the
+  table to show that one instead (*Selected conversation*). To go back, open the link icon next to
+  the panel title and choose **Back to busiest conversation**.
 
 ## Requirements
 
