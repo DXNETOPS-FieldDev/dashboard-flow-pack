@@ -1,0 +1,23 @@
+{
+  "root": "NetOps Flow",
+  "root_dashboards": [
+    "flow-overview.json"
+  ],
+  "folders": [
+    {
+      "title": "Analysis",
+      "dashboards": [
+        "flow-top-talkers.json",
+        "flow-protocol-analysis.json",
+        "flow-conversations.json"
+      ]
+    },
+    {
+      "title": "Devices & Interfaces",
+      "dashboards": [
+        "flow-device-statistics.json",
+        "flow-interface.json"
+      ]
+    }
+  ]
+}

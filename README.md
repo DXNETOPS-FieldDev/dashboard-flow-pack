@@ -1,0 +1,97 @@
+# NetOps Flow Analytics Pack
+
+NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource.
+
+> **Generated repository.** This repo is built by [dashboard-factory](https://github.com/DXNETOPS-FieldDev/dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
+
+**Version:** 1.0.0 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+
+## Contents
+
+| Dashboard | Folder | UID |
+|---|---|---|
+| [Flow Overview](docs/flow-overview.md) | NetOps Flow | `dp-flow-overview` |
+| [Flow Top Talkers](docs/flow-top-talkers.md) | Analysis | `dp-flow-top-talkers` |
+| [Flow Protocol Analysis](docs/flow-protocol-analysis.md) | Analysis | `dp-flow-protocol-analysis` |
+| [Flow Conversations](docs/flow-conversations.md) | Analysis | `dp-flow-conversations` |
+| [Flow Device Statistics](docs/flow-device-statistics.md) | Devices & Interfaces | `dp-flow-device-statistics` |
+| [Flow Interface](docs/flow-interface.md) | Devices & Interfaces | `dp-flow-interface` |
+
+## Requirements
+
+- **Grafana** >=12.0.0
+- **Plugin:** Infinity (`yesoreyeram-infinity-datasource`) >=3.0.0
+- **Datasource `${DS_PC_ODATA4}`** — DX NetOps PC OData4: Infinity datasource for Performance Center OData4, base URL ending at /pc/odata4/api (e.g. <scheme>://<portal-host>/pc/odata4/api). NetOps Portal's built-in 'NetOps OData for Default Tenant' datasource already has this form.
+
+## Verified with
+
+| Component | Version |
+|---|---|
+| Pack | 1.0.0 |
+| DX NetOps | 25.4.12 |
+| Grafana | 12.4.2 |
+| Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 |
+
+Verified 2026-10-20 on NetOps Portal (embedded Grafana): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
+
+## Install
+
+Download the latest release zip (or clone this repo), then pick your target.
+
+Both targets use the same datasource map: each `${DS_*}` input mapped to a datasource **name**
+(or uid) that exists on the target Grafana. Start from the example:
+
+```sh
+cp deploy/datasource-map.example.json datasource-map.json   # edit the values
+```
+
+### Enterprise Grafana
+
+Needs a service-account token with Editor (or Admin) rights. Python 3.9+, no extra packages.
+
+```sh
+export GRAFANA_URL=https://grafana.example.com          # include any sub-path, e.g. /grafana
+export GRAFANA_SERVICE_ACCOUNT_TOKEN=glsa_...
+python3 deploy/deploy.py --check --datasource-map datasource-map.json            # preflight only
+python3 deploy/deploy.py --datasource-map datasource-map.json \
+  --pc-url https://portal.example.com:8182
+```
+
+`--pc-url` sets the Portal base URL used by drill-down links to Performance Center device pages. Omit it only if this Grafana is the one embedded in NetOps Portal.
+
+`--dry-run` prints the plan without changing anything. The folder tree comes from
+`deploy/folder-map.json`; re-running is safe (folders are reused, dashboards overwritten by uid).
+
+Manual alternative: Grafana UI → Dashboards → New → Import → upload a file from `dashboards/`;
+Grafana prompts for each `${DS_*}` input.
+
+### NetOps Portal (Grafana on NODE)
+
+Use [netops-dashboard-util](https://gitea.forwardinc.biz/rj891852/netops-dashboard-util) (Broadcom internal):
+
+```sh
+DATASOURCE_MAP_FILE=datasource-map.json PORTAL_HOST=<portal-host> PORTAL_PASSWORD=... \
+  ./netops-dashboard-util.sh --batch import \
+  https://github.com/DXNETOPS-FieldDev/dashboard-flow-pack/archive/refs/tags/v1.0.0.tar.gz
+```
+
+The util reads `deploy/folder-map.json` + `dashboards/` and remaps `"${DS_PC_ODATA4}"` using your map.
+
+## Repository layout
+
+```
+pack.json                           resolved manifest (dashboards, requirements, source commit)
+dashboards/<slug>.json              dashboard JSON with ${DS_*} inputs
+deploy/folder-map.json              folder tree (used by deploy.py and netops-dashboard-util)
+deploy/datasource-map.example.json  datasource map template
+deploy/deploy.py                    Enterprise Grafana installer
+docs/<slug>.md                      per-dashboard guide
+```
+
+## License
+
+See [LICENSE](LICENSE).
+
+## Support
+
+Open an issue on this repository.
