@@ -1,11 +1,19 @@
 # Changelog
 
+## 1.1.2 — 2026-10-20
+
+- Verified on Enterprise Grafana as well as NetOps Portal; "Verified with" lists both.
+- deploy/deploy.py accepts GRAFANA_USER / GRAFANA_PASSWORD as an alternative to a service-account token.
+- Built from netops-dashboard-studio `fc4187b`.
+- Dashboards: Flow Overview, Flow Top Talkers, Flow Protocol Analysis, Flow Conversations, Flow Device Statistics, Flow Interface.
+- Verified on Enterprise Grafana: DX NetOps 25.4.12, Grafana 12.4.12, Infinity 4.1.1 (2026-10-20).
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
+
 ## 1.1.1 — 2026-10-20
 
 - Flow Conversations guide: describes the new filters, conversation names and trend panel; removes the outdated "Known limitation".
 - Built from netops-dashboard-studio `fc4187b`.
-- Dashboards: Flow Overview, Flow Top Talkers, Flow Protocol Analysis, Flow Conversations, Flow Device Statistics, Flow Interface.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
 
 ## 1.1.0 — 2026-10-20
 
@@ -14,28 +22,28 @@
 - Flow Conversations: the trend panel opens on the busiest conversation and says so; click a conversation to show it, and use "Back to busiest conversation" on the panel to reset.
 - Links between dashboards keep the time range you are looking at.
 - Built from netops-dashboard-studio `fc4187b`.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0.
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
 
 ## 1.0.3 — 2026-10-20
 
 - Dashboards table links each dashboard to its guide.
 - Built from netops-dashboard-studio `fc4187b`.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0.
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
 
 ## 1.0.2 — 2026-10-20
 
 - Dashboards table in the README now shows each dashboard with a screenshot link and description.
 - New dashboard gallery (docs/Dashboard-Gallery.md) with a screenshot of every dashboard.
 - Built from netops-dashboard-studio `fc4187b`.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0.
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
 
 ## 1.0.1 — 2026-10-20
 
 - Fix the NetOps Portal install instructions: netops-dashboard-util cannot import a GitHub tag tarball URL. Use the release zip (this version) or the repository URL (latest).
 - Built from netops-dashboard-studio `fc4187b`.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0.
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
 
 ## 1.0.0 — 2026-10-20
 
 - Built from netops-dashboard-studio `fc4187b`.
-- Verified with DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0.
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).

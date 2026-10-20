@@ -1,7 +1,7 @@
 {
   "name": "dashboard-flow-pack",
   "title": "NetOps Flow Analytics Pack",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource.",
   "technologies": [
     "netflow",
@@ -84,16 +84,31 @@
     "commit": "fc4187b4cde577a63c86f23e02847c3ab7c5edc7"
   },
   "verified_with": {
-    "date": "2026-10-20",
-    "netops": "25.4.12",
-    "grafana": "12.4.2",
-    "plugins": [
-      {
-        "id": "yesoreyeram-infinity-datasource",
-        "name": "Infinity",
-        "version": "3.6.0"
-      }
-    ],
-    "target": "NetOps Portal (embedded Grafana)"
+    "enterprise": {
+      "date": "2026-10-20",
+      "netops": "25.4.12",
+      "grafana": "12.4.12",
+      "plugins": [
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "4.1.1"
+        }
+      ],
+      "target": "Enterprise Grafana"
+    },
+    "portal": {
+      "date": "2026-10-20",
+      "netops": "25.4.12",
+      "grafana": "12.4.2",
+      "plugins": [
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "3.6.0"
+        }
+      ],
+      "target": "NetOps Portal (embedded Grafana)"
+    }
   }
 }

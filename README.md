@@ -2,9 +2,9 @@
 
 NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource.
 
-> **Generated repository.** This repo is built by [dashboard-factory](https://github.com/DXNETOPS-FieldDev/dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
+> **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.1.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.1.2 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -27,14 +27,17 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 ## Verified with
 
-| Component | Version |
-|---|---|
-| Pack | 1.1.1 |
-| DX NetOps | 25.4.12 |
-| Grafana | 12.4.2 |
-| Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 |
+| Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
+|---|---|---|
+| Pack | 1.1.2 | 1.1.2 |
+| DX NetOps | 25.4.12 | 25.4.12 |
+| Grafana | 12.4.2 | 12.4.12 |
+| Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
 
-Verified 2026-10-20 on NetOps Portal (embedded Grafana): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
+Verified:
+
+- **NetOps Portal (embedded Grafana)** (2026-10-20): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
+- **Enterprise Grafana** (2026-10-20): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
 
 ## Install
 
@@ -53,7 +56,7 @@ Needs a service-account token with Editor (or Admin) rights. Python 3.9+, no ext
 
 ```sh
 export GRAFANA_URL=https://grafana.example.com          # include any sub-path, e.g. /grafana
-export GRAFANA_SERVICE_ACCOUNT_TOKEN=glsa_...
+export GRAFANA_SERVICE_ACCOUNT_TOKEN=glsa_...         # or GRAFANA_USER + GRAFANA_PASSWORD
 python3 deploy/deploy.py --check --datasource-map datasource-map.json            # preflight only
 python3 deploy/deploy.py --datasource-map datasource-map.json \
   --pc-url https://portal.example.com:8182
@@ -75,8 +78,8 @@ Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and 
 if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
 
 ```sh
-# This version (v1.1.1): download the release zip, then import the extracted folder
-unzip dashboard-flow-pack-v1.1.1.zip
+# This version (v1.1.2): download the release zip, then import the extracted folder
+unzip dashboard-flow-pack-v1.1.2.zip
 DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
   dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
 
