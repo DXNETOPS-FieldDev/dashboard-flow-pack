@@ -4,18 +4,20 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [dashboard-factory](https://github.com/DXNETOPS-FieldDev/dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.0.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.0.2 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
-## Contents
+## Dashboards
 
-| Dashboard | Folder | UID |
+| Dashboard | Screenshot | Description |
 |---|---|---|
-| [Flow Overview](docs/flow-overview.md) | NetOps Flow | `dp-flow-overview` |
-| [Flow Top Talkers](docs/flow-top-talkers.md) | Analysis | `dp-flow-top-talkers` |
-| [Flow Protocol Analysis](docs/flow-protocol-analysis.md) | Analysis | `dp-flow-protocol-analysis` |
-| [Flow Conversations](docs/flow-conversations.md) | Analysis | `dp-flow-conversations` |
-| [Flow Device Statistics](docs/flow-device-statistics.md) | Devices & Interfaces | `dp-flow-device-statistics` |
-| [Flow Interface](docs/flow-interface.md) | Devices & Interfaces | `dp-flow-interface` |
+| [Flow Overview](dashboards/flow-overview.json) | [View](docs/Dashboard-Gallery.md#flow-overview) | Ranks protocols, ToS and talkers by volume — spot high consumption |
+| [Flow Top Talkers](dashboards/flow-top-talkers.json) | [View](docs/Dashboard-Gallery.md#flow-top-talkers) | Splits talkers into clients and servers — sources vs overloaded targets |
+| [Flow Protocol Analysis](dashboards/flow-protocol-analysis.json) | [View](docs/Dashboard-Gallery.md#flow-protocol-analysis) | Heat map of volume and flows per protocol — traffic patterns and peak hours |
+| [Flow Conversations](dashboards/flow-conversations.json) | [View](docs/Dashboard-Gallery.md#flow-conversations) | Filters individual conversations — each one's contribution to bandwidth |
+| [Flow Device Statistics](dashboards/flow-device-statistics.json) | [View](docs/Dashboard-Gallery.md#flow-device-statistics) | Ranks flow exporters by number of flows — top exporters, and sizing the solution |
+| [Flow Interface](dashboards/flow-interface.json) | [View](docs/Dashboard-Gallery.md#flow-interface) | Show inbound and outbound protocol trends. |
+
+Each dashboard has a guide in [`docs/`](docs/) and an entry in the [gallery](docs/Dashboard-Gallery.md).
 
 ## Requirements
 
@@ -27,7 +29,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 | Component | Version |
 |---|---|
-| Pack | 1.0.1 |
+| Pack | 1.0.2 |
 | DX NetOps | 25.4.12 |
 | Grafana | 12.4.2 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 |
@@ -73,8 +75,8 @@ Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and 
 if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
 
 ```sh
-# This version (v1.0.1): download the release zip, then import the extracted folder
-unzip dashboard-flow-pack-v1.0.1.zip
+# This version (v1.0.2): download the release zip, then import the extracted folder
+unzip dashboard-flow-pack-v1.0.2.zip
 DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
   dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
 
@@ -95,6 +97,8 @@ deploy/folder-map.json              folder tree (used by deploy.py and netops-da
 deploy/datasource-map.example.json  datasource map template
 deploy/deploy.py                    Enterprise Grafana installer
 docs/<slug>.md                      per-dashboard guide
+docs/Dashboard-Gallery.md           screenshots and descriptions
+docs/screenshots/<slug>.png         dashboard screenshots
 ```
 
 ## License
