@@ -4,7 +4,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [dashboard-factory](https://github.com/DXNETOPS-FieldDev/dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.0.0 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.0.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Contents
 
@@ -27,7 +27,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 | Component | Version |
 |---|---|
-| Pack | 1.0.0 |
+| Pack | 1.0.1 |
 | DX NetOps | 25.4.12 |
 | Grafana | 12.4.2 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 |
@@ -69,13 +69,22 @@ Grafana prompts for each `${DS_*}` input.
 
 Use [netops-dashboard-util](https://gitea.forwardinc.biz/rj891852/netops-dashboard-util) (Broadcom internal):
 
+Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and `PORTAL_PORT`/`SSO_PORT`
+if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
+
 ```sh
-DATASOURCE_MAP_FILE=datasource-map.json PORTAL_HOST=<portal-host> PORTAL_PASSWORD=... \
-  ./netops-dashboard-util.sh --batch import \
-  https://github.com/DXNETOPS-FieldDev/dashboard-flow-pack/archive/refs/tags/v1.0.0.tar.gz
+# This version (v1.0.1): download the release zip, then import the extracted folder
+unzip dashboard-flow-pack-v1.0.1.zip
+DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
+  dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
+
+# Or the latest release, straight from GitHub
+DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
+  https://github.com/DXNETOPS-FieldDev/dashboard-flow-pack
 ```
 
 The util reads `deploy/folder-map.json` + `dashboards/` and remaps `"${DS_PC_ODATA4}"` using your map.
+NetOps Portal's built-in "NetOps OData for Default Tenant" datasource is the one to map to.
 
 ## Repository layout
 
