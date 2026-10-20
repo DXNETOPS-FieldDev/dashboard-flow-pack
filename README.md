@@ -4,7 +4,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.1.2 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 1.1.3 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -29,7 +29,7 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 1.1.2 | 1.1.2 |
+| Pack | 1.1.3 | 1.1.3 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
@@ -47,28 +47,36 @@ Both targets use the same datasource map: each `${DS_*}` input mapped to a datas
 (or uid) that exists on the target Grafana. Start from the example:
 
 ```sh
-cp deploy/datasource-map.example.json datasource-map.json   # edit the values
+cp deploy/datasource-map.example.json datasource-map.json   # edit the values (NetOps Portal only)
 ```
 
 ### Enterprise Grafana
 
-Needs a service-account token with Editor (or Admin) rights. Python 3.9+, no extra packages.
+Needs the Infinity plugin, an Infinity datasource for Performance Center whose URL ends at
+`/pc/odata4/api`, and a Grafana user or service-account token with Editor (or Admin) rights.
+Python 3.9+, no extra packages.
 
 ```sh
-export GRAFANA_URL=https://grafana.example.com          # include any sub-path, e.g. /grafana
-export GRAFANA_SERVICE_ACCOUNT_TOKEN=glsa_...         # or GRAFANA_USER + GRAFANA_PASSWORD
-python3 deploy/deploy.py --check --datasource-map datasource-map.json            # preflight only
-python3 deploy/deploy.py --datasource-map datasource-map.json \
-  --pc-url https://portal.example.com:8182
+export GRAFANA_URL=https://grafana.example.com/grafana   # include any sub-path
+export GRAFANA_SERVICE_ACCOUNT_TOKEN=glsa_...           # or GRAFANA_USER + GRAFANA_PASSWORD
+python3 deploy/deploy.py --check      # preflight: Grafana, plugin, datasource — changes nothing
+python3 deploy/deploy.py              # install
 ```
 
-`--pc-url` sets the Portal base URL used by drill-down links to Performance Center device pages. Omit it only if this Grafana is the one embedded in NetOps Portal.
+That's all when the Grafana has exactly one matching datasource. The installer picks it, and points
+drill-downs to Performance Center at the same host. Options:
 
-`--dry-run` prints the plan without changing anything. The folder tree comes from
-`deploy/folder-map.json`; re-running is safe (folders are reused, dashboards overwritten by uid).
+- `--datasource "<name>"`: use this datasource when there is more than one.
+- `--pc-url https://<portal-host>[:port]`: send drill-downs to a different Portal address than the
+  datasource's host, e.g. when the datasource uses an internal hostname.
+- `--dry-run`: print the plan without changing anything.
 
-Manual alternative: Grafana UI → Dashboards → New → Import → upload a file from `dashboards/`;
-Grafana prompts for each `${DS_*}` input.
+Re-running is safe: folders are reused and dashboards are overwritten by uid. The folder tree comes
+from `deploy/folder-map.json`.
+
+Manual alternative: Grafana UI → Dashboards → New → Import → upload a file from `dashboards/`. Grafana
+prompts for each `${DS_*}` input. With a manual import, drill-downs to Performance Center only work
+after you set the hidden `pc_url` variable (Dashboard settings → Variables) to your Portal base URL.
 
 ### NetOps Portal (Grafana on NODE)
 
@@ -78,8 +86,8 @@ Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and 
 if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
 
 ```sh
-# This version (v1.1.2): download the release zip, then import the extracted folder
-unzip dashboard-flow-pack-v1.1.2.zip
+# This version (v1.1.3): download the release zip, then import the extracted folder
+unzip dashboard-flow-pack-v1.1.3.zip
 DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
   dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
 
