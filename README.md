@@ -4,7 +4,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 2.0.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 2.0.2 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -29,7 +29,7 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 2.0.1 | 2.0.1 |
+| Pack | 2.0.2 | 2.0.2 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
@@ -47,38 +47,33 @@ Verified:
 
 ## Install
 
-Download the latest release zip (or clone this repo), then pick your target.
-
-Both targets use the same datasource map: each `${DS_*}` input mapped to a datasource **name**
-(or uid) that exists on the target Grafana. Start from the example:
-
-```sh
-cp deploy/datasource-map.example.json datasource-map.json   # edit the values (NetOps Portal only)
-```
+Download the latest release zip (or clone this repo), then follow the steps for your target.
 
 ### Enterprise Grafana
 
 Needs the Infinity plugin, an Infinity datasource for Performance Center whose URL ends at
-`/pc/odata4/api`, and a Grafana user or service-account token with Editor (or Admin) rights.
+`/pc/odata4/api`, and a Grafana service-account token (or a user) with Editor or Admin rights.
 Python 3.9+, no extra packages.
 
 ```sh
-export GRAFANA_URL=https://grafana.example.com/grafana   # include any sub-path
-export GRAFANA_SERVICE_ACCOUNT_TOKEN=glsa_...           # or GRAFANA_USER + GRAFANA_PASSWORD
-python3 deploy/deploy.py --check      # preflight: Grafana, plugin, datasource — changes nothing
-python3 deploy/deploy.py              # install
+python3 deploy/deploy.py
 ```
 
-That's all when the Grafana has exactly one matching datasource. The installer picks it, and points
-drill-downs to Performance Center at the same host. Options:
+It asks for the Grafana address (the host is enough: `https://grafana.example.com`) and a token, or a user and
+password if you press Enter at the token. It checks Grafana, the plugin and the datasource, and stops with a plain
+message if anything is wrong, before it changes anything. Then it installs. Re-running is safe: folders are reused
+and dashboards are updated in place.
 
-- `--datasource "<name>"`: use this datasource when there is more than one.
-- `--pc-url https://<portal-host>[:port]`: send drill-downs to a different Portal address than the
-  datasource's host, e.g. when the datasource uses an internal hostname.
-- `--dry-run`: print the plan without changing anything.
+When the Grafana has exactly one matching datasource the installer picks it, and points drill-downs to
+Performance Center at the same host. Options:
 
-Re-running is safe: folders are reused and dashboards are overwritten by uid. The folder tree comes
-from `deploy/folder-map.json`.
+- `--dry-run`: show the plan and change nothing. `--check`: check only.
+- `--datasource "<name>"`: use this datasource when more than one fits.
+- `--pc-url https://<portal-host>[:port]`: send drill-downs to a different Portal address than the datasource's host.
+- `--insecure`: skip TLS verification (a self-signed certificate). Or set `SSL_CERT_FILE` to your CA bundle.
+
+To run it without questions, set `GRAFANA_URL` and `GRAFANA_SERVICE_ACCOUNT_TOKEN` (or `GRAFANA_USER` and
+`GRAFANA_PASSWORD`) first. The folder tree comes from `deploy/folder-map.json`.
 
 Manual alternative: Grafana UI → Dashboards → New → Import → upload a file from `dashboards/`. Grafana
 prompts for each `${DS_*}` input. With a manual import, drill-downs to Performance Center only work
@@ -94,7 +89,7 @@ and `python3`, and network access to the Portal. Run everything from the folder 
 #    PORTAL_PASSWORD (and PORTAL_PORT / SSO_PORT if your Portal doesn't use 8182 / 8382).
 cp deploy/portal/dashboard-connection.properties.example dashboard-connection.properties
 
-# 2. The datasource map (the same file the Enterprise steps use): name the Portal datasource to map to.
+# 2. The datasource map: name the Portal datasource to map to.
 cp deploy/datasource-map.example.json datasource-map.json    # edit the value
 
 # 3. Check the connection, then install.

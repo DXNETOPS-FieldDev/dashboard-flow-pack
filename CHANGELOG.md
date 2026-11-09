@@ -1,10 +1,19 @@
 # Changelog
 
+## 2.0.2 — 2026-11-09
+
+- Enterprise install is one command, `python3 deploy/deploy.py`, which asks for the Grafana address and a token (or user and password).
+- The Grafana address can be just the host: the `/grafana` sub-path is found automatically.
+- Failed checks (wrong credentials, unreachable host, TLS) now say what to do instead of showing a traceback.
+- Built from netops-dashboard-studio `9b70f54`.
+- Dashboards: flow-overview, flow-top-talkers, flow-protocol-analysis, flow-conversations, flow-device-statistics, flow-interface.
+- Verified on Enterprise Grafana: DX NetOps 25.4.12, Grafana 12.4.12, Infinity 4.1.1 (2026-11-09).
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-11-09).
+
 ## 2.0.1 — 2026-11-09
 
 - Portal install: the importer (netops-dashboard-util) is now bundled in deploy/portal/, with step-by-step instructions that need nothing from an internal server.
 - Built from netops-dashboard-studio `9b70f54`.
-- Dashboards: flow-overview, flow-top-talkers, flow-protocol-analysis, flow-conversations, flow-device-statistics, flow-interface.
 - Verified on Enterprise Grafana: DX NetOps 25.4.12, Grafana 12.4.12, Infinity 4.1.1 (2026-11-09).
 - Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-11-09).
 
