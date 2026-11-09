@@ -4,7 +4,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 2.0.0 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 2.0.1 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -29,7 +29,7 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 2.0.0 | 2.0.0 |
+| Pack | 2.0.1 | 2.0.1 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
@@ -86,33 +86,42 @@ after you set the hidden `pc_url` variable (Dashboard settings → Variables) to
 
 ### NetOps Portal (Grafana on NODE)
 
-Use [netops-dashboard-util](https://gitea.forwardinc.biz/rj891852/netops-dashboard-util) (Broadcom internal):
-
-Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and `PORTAL_PORT`/`SSO_PORT`
-if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
+The installer is included in this repository: `deploy/portal/netops-dashboard-util.sh`. It needs `bash`, `curl`
+and `python3`, and network access to the Portal. Run everything from the folder you unzipped (or cloned):
 
 ```sh
-# This version (v2.0.0): download the release zip, then import the extracted folder
-unzip dashboard-flow-pack-v2.0.0.zip
-DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
-  dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
+# 1. The Portal connection. Edit the new file: set TARGET_TYPE=netops-grafana, PORTAL_HOST, PORTAL_USER and
+#    PORTAL_PASSWORD (and PORTAL_PORT / SSO_PORT if your Portal doesn't use 8182 / 8382).
+cp deploy/portal/dashboard-connection.properties.example dashboard-connection.properties
 
-# Or the latest release, straight from GitHub
-DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
-  https://github.com/DXNETOPS-FieldDev/dashboard-flow-pack
+# 2. The datasource map (the same file the Enterprise steps use): name the Portal datasource to map to.
+cp deploy/datasource-map.example.json datasource-map.json    # edit the value
+
+# 3. Check the connection, then install.
+deploy/portal/netops-dashboard-util.sh --batch list
+DATASOURCE_MAP_FILE=datasource-map.json deploy/portal/netops-dashboard-util.sh --batch import \
+  deploy/folder-map.json dashboards
+
+# 4. When you are done, end the session.
+deploy/portal/netops-dashboard-util.sh logout
 ```
 
-The util reads `deploy/folder-map.json` + `dashboards/` and remaps `"${DS_PC_ODATA4}"` using your map.
-NetOps Portal's built-in "NetOps OData for Default Tenant" datasource is the one to map to.
+The installer reads `deploy/folder-map.json` + `dashboards/` and remaps `"${DS_PC_ODATA4}"` using your map.
+NetOps Portal's built-in "NetOps OData for Default Tenant" datasource is the one to map to. Re-running is safe:
+dashboards are updated in place. `dashboard-connection.properties` holds your password; it is git-ignored.
+Edit the existing lines of that file (don't add a second copy of a setting), and don't also export the same
+`PORTAL_*` variables in your shell: the installer then stops with exit code 1 and prints nothing.
+The installer's own manual is `deploy/portal/README.md`.
 
 ## Repository layout
 
 ```
 pack.json                           resolved manifest (dashboards, requirements, source commit)
 dashboards/<slug>.json              dashboard JSON with ${DS_*} inputs
-deploy/folder-map.json              folder tree (used by deploy.py and netops-dashboard-util)
+deploy/folder-map.json              folder tree (used by deploy.py and the Portal installer)
 deploy/datasource-map.example.json  datasource map template
 deploy/deploy.py                    Enterprise Grafana installer
+deploy/portal/                      NetOps Portal installer (netops-dashboard-util.sh), config example and manual
 docs/<slug>.md                      per-dashboard guide
 docs/Dashboard-Gallery.md           screenshots and descriptions
 docs/screenshots/<slug>.png         dashboard screenshots
