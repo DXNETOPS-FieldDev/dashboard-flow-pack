@@ -1,7 +1,7 @@
 {
   "name": "dashboard-flow-pack",
   "title": "NetOps Flow Analytics Pack",
-  "version": "1.1.3",
+  "version": "2.0.0",
   "description": "NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource.",
   "technologies": [
     "netflow",
@@ -33,60 +33,54 @@
   "dashboards": [
     {
       "slug": "flow-overview",
-      "uid": "dp-flow-overview",
-      "title": "Flow Overview",
+      "uid": "ghcz5d",
+      "title": "Overview",
       "folder": null,
       "file": "dashboards/flow-overview.json"
     },
     {
       "slug": "flow-top-talkers",
-      "uid": "dp-flow-top-talkers",
-      "title": "Flow Top Talkers",
+      "uid": "gpgqcr",
+      "title": "Top Talkers",
       "folder": "Analysis",
       "file": "dashboards/flow-top-talkers.json"
     },
     {
       "slug": "flow-protocol-analysis",
-      "uid": "dp-flow-protocol-analysis",
-      "title": "Flow Protocol Analysis",
+      "uid": "g4p7fh",
+      "title": "Protocol analysis",
       "folder": "Analysis",
       "file": "dashboards/flow-protocol-analysis.json"
     },
     {
       "slug": "flow-conversations",
-      "uid": "dp-flow-conversations",
-      "title": "Flow Conversations",
+      "uid": "g85qtj",
+      "title": "Conversations",
       "folder": "Analysis",
-      "file": "dashboards/flow-conversations.json",
-      "factory_patches": [
-        "Studio fix needed: show conversation names not IDs; make 'All' mean no filter so drill-downs find data; detail panel defaults to the busiest conversation, says so, and can be reset"
-      ]
+      "file": "dashboards/flow-conversations.json"
     },
     {
       "slug": "flow-device-statistics",
-      "uid": "dp-flow-device-statistics",
-      "title": "Flow Device Statistics",
+      "uid": "g6tmr2",
+      "title": "Flow statistics",
       "folder": "Devices & Interfaces",
       "file": "dashboards/flow-device-statistics.json"
     },
     {
       "slug": "flow-interface",
-      "uid": "dp-flow-interface",
-      "title": "Flow Interface",
+      "uid": "g5wfpp",
+      "title": "Interface",
       "folder": "Devices & Interfaces",
-      "file": "dashboards/flow-interface.json",
-      "factory_patches": [
-        "Studio fix needed: Interface filter should list only interfaces with flow data (busiest first)"
-      ]
+      "file": "dashboards/flow-interface.json"
     }
   ],
   "source": {
     "repo": "DXNETOPS-FieldDev/netops-dashboard-studio",
-    "commit": "fc4187b4cde577a63c86f23e02847c3ab7c5edc7"
+    "commit": "9b70f541cf009ae465d70fd2c3dab651ae369ac7"
   },
   "verified_with": {
     "enterprise": {
-      "date": "2026-10-20",
+      "date": "2026-11-09",
       "netops": "25.4.12",
       "grafana": "12.4.12",
       "plugins": [
@@ -99,7 +93,7 @@
       "target": "Enterprise Grafana"
     },
     "portal": {
-      "date": "2026-10-20",
+      "date": "2026-11-09",
       "netops": "25.4.12",
       "grafana": "12.4.2",
       "plugins": [

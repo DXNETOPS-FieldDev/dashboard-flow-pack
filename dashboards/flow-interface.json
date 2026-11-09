@@ -2,8 +2,8 @@
   "__inputs": [
     {
       "name": "DS_PC_ODATA4",
-      "label": "DX NetOps PC OData4",
-      "description": "Infinity datasource for Performance Center OData4, base URL ending at /pc/odata4/api (e.g. <scheme>://<portal-host>/pc/odata4/api). NetOps Portal's built-in 'NetOps OData for Default Tenant' datasource already has this form.",
+      "label": "NetOps OData4",
+      "description": "",
       "type": "datasource",
       "pluginId": "yesoreyeram-infinity-datasource",
       "pluginName": "Infinity"
@@ -11,21 +11,9 @@
   ],
   "__requires": [
     {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "12.0.0"
-    },
-    {
       "type": "datasource",
       "id": "yesoreyeram-infinity-datasource",
       "name": "Infinity",
-      "version": "3.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "timeseries",
-      "name": "timeseries",
       "version": ""
     }
   ],
@@ -155,7 +143,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((Protocol,Timestamp),aggregate(Bytes with sum as TotalBytes))&$filter=(flowinboundinterface/ID eq ${_InterfaceID})&$format=text/csv&resolution=Auto&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}&$top=20000",
+          "url": "/flowconversationmfs?$apply=groupby((Protocol,Timestamp),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$filter=(flowinboundinterface/ID eq ${_InterfaceID})&$format=text/csv&resolution=Auto&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}&$top=20000",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -320,7 +308,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((Protocol,Timestamp),aggregate(Bytes with sum as TotalBytes))&$filter=(flowoutboundinterface/ID eq ${_InterfaceID})&$format=text/csv&resolution=Auto&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}&$top=20000",
+          "url": "/flowconversationmfs?$apply=groupby((Protocol,Timestamp),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$filter=(flowoutboundinterface/ID eq ${_InterfaceID})&$format=text/csv&resolution=Auto&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}&$top=20000",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -384,11 +372,7 @@
   "preload": false,
   "schemaVersion": 42,
   "tags": [
-    "dashboard-flow-pack",
-    "dashboard-pack",
-    "flows",
-    "netflow",
-    "pc-odata4"
+    "flows"
   ],
   "templating": {
     "list": [
@@ -406,10 +390,7 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "CE2.mydomain.com",
-          "value": "20606"
-        },
+        "current": {},
         "datasource": {
           "type": "yesoreyeram-infinity-datasource",
           "uid": "${DS_PC_ODATA4}"
@@ -422,13 +403,13 @@
           "infinityQuery": {
             "columns": [
               {
-                "selector": "DeviceItemID",
-                "text": "__value",
+                "selector": "flowdevice/Name",
+                "text": "__text",
                 "type": "string"
               },
               {
-                "selector": "flowdevice/Name",
-                "text": "__text",
+                "selector": "DeviceItemID",
+                "text": "__value",
                 "type": "string"
               }
             ],
@@ -470,13 +451,13 @@
           "infinityQuery": {
             "columns": [
               {
-                "selector": "InInterfaceID",
-                "text": "__value",
+                "selector": "flowinboundinterface/Name",
+                "text": "__text",
                 "type": "string"
               },
               {
-                "selector": "flowinboundinterface/Name",
-                "text": "__text",
+                "selector": "InInterfaceID",
+                "text": "__value",
                 "type": "string"
               }
             ],
@@ -488,7 +469,7 @@
             "root_selector": "",
             "source": "url",
             "type": "csv",
-            "url": "/flowconversationmfs?$apply=groupby((InInterfaceID),aggregate(Bytes with sum as TotalBytes))&$filter=(DeviceItemID eq ${_DeviceID}) and (InInterfaceID ne -1)&$expand=flowinboundinterface($select=Name)&$orderby=TotalBytes desc&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+            "url": "/flowconversationmfs?$apply=groupby((InInterfaceID),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$filter=(DeviceItemID eq ${_DeviceID}) and (InInterfaceID ne -1)&$expand=flowinboundinterface($select=Name)&$orderby=TotalBytes desc&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
             "url_options": {
               "data": "",
               "method": "GET"
@@ -521,7 +502,9 @@
     ]
   },
   "timezone": "browser",
-  "title": "Flow Interface",
-  "uid": "dp-flow-interface",
-  "weekStart": "monday"
+  "title": "Interface",
+  "uid": "g5wfpp",
+  "version": 17,
+  "weekStart": "monday",
+  "id": null
 }

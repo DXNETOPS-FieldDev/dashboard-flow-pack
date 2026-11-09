@@ -1,4 +1,4 @@
-# Flow Interface
+# Interface
 
 *Contributed by Espinosa (SE).*
 
@@ -27,5 +27,5 @@ than per device.
 
 ## Identity
 
-- uid: `dp-flow-interface`
+- uid: `g5wfpp`
 - file: `dashboards/flow-interface.json`

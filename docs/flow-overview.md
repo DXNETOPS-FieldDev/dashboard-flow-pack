@@ -1,4 +1,4 @@
-# Flow Overview
+# Overview
 
 *Contributed by Espinosa (SE).*
 
@@ -40,5 +40,5 @@ in the dashboard, no code change needed.
 
 ## Identity
 
-- uid: `dp-flow-overview`
+- uid: `ghcz5d`
 - file: `dashboards/flow-overview.json`

@@ -2,8 +2,8 @@
   "__inputs": [
     {
       "name": "DS_PC_ODATA4",
-      "label": "DX NetOps PC OData4",
-      "description": "Infinity datasource for Performance Center OData4, base URL ending at /pc/odata4/api (e.g. <scheme>://<portal-host>/pc/odata4/api). NetOps Portal's built-in 'NetOps OData for Default Tenant' datasource already has this form.",
+      "label": "NetOps OData4",
+      "description": "",
       "type": "datasource",
       "pluginId": "yesoreyeram-infinity-datasource",
       "pluginName": "Infinity"
@@ -11,27 +11,9 @@
   ],
   "__requires": [
     {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "12.0.0"
-    },
-    {
       "type": "datasource",
       "id": "yesoreyeram-infinity-datasource",
       "name": "Infinity",
-      "version": "3.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "piechart",
-      "name": "piechart",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "table",
       "version": ""
     }
   ],
@@ -77,11 +59,11 @@
           "links": [
             {
               "title": "View Conversations for Protocol ${__data.fields.Protocol} ",
-              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+              "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
             },
             {
               "title": "Analyze patterns for Protocol ${__data.fields.Protocol}",
-              "url": "/d/dp-flow-protocol-analysis/protocol-analysis?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+              "url": "/d/g4p7fh/protocol-analysis?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
             }
           ],
           "mappings": [],
@@ -145,7 +127,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((Protocol),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=groupby((Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -176,7 +158,7 @@
           "links": [
             {
               "title": "View Conversations for ${__data.fields.SourceIP}",
-              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
+              "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
             }
           ],
           "mappings": [],
@@ -239,7 +221,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((SourceIP),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=groupby((SourceIP),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -270,7 +252,7 @@
           "links": [
             {
               "title": "View Conversations for type of service ${__data.fields.TypeOfService}",
-              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
+              "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
             }
           ],
           "mappings": []
@@ -345,7 +327,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((TypeOfService),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=groupby((TypeOfService),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -444,7 +426,7 @@
                 "value": [
                   {
                     "title": "View Conversations for ${__data.fields.Protocol} protocol",
-                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
+                    "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Protocol=${__data.fields.Protocol}"
                   }
                 ]
               }
@@ -492,7 +474,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((Protocol),aggregate(Bytes with sum as TotalBytes,ID with countdistinct as TotalConversations))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=groupby((Protocol),aggregate(Bytes mul 1.0 with sum as TotalBytes,ID with countdistinct as TotalConversations))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -590,8 +572,8 @@
                 "id": "links",
                 "value": [
                   {
-                    "title": "View Conversations for ${__data.fields.SourceIP}",
-                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
+                    "title": "View Conversations for ${__data.fields[\"IP Address\"]}",
+                    "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields[\"IP Address\"]}"
                   }
                 ]
               }
@@ -639,7 +621,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((SourceIP),aggregate(Bytes with sum as TotalBytes,ID with countdistinct as TotalConversations))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=groupby((SourceIP),aggregate(Bytes mul 1.0 with sum as TotalBytes,ID with countdistinct as TotalConversations))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -750,8 +732,8 @@
                 "id": "links",
                 "value": [
                   {
-                    "title": "View Conversations for type of service ${__data.fields.TypeOfService}",
-                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields.TypeOfService}"
+                    "title": "View Conversations for type of service ${__data.fields[\"Type of Service\"]}",
+                    "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_ToS=${__data.fields[\"Type of Service\"]}"
                   }
                 ]
               }
@@ -799,7 +781,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=groupby((TypeOfService),aggregate(Bytes with sum as TotalBytes,ID with countdistinct as TotalConversations))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=groupby((TypeOfService),aggregate(Bytes mul 1.0 with sum as TotalBytes,ID with countdistinct as TotalConversations))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -831,11 +813,7 @@
   "preload": false,
   "schemaVersion": 42,
   "tags": [
-    "dashboard-flow-pack",
-    "dashboard-pack",
-    "flows",
-    "netflow",
-    "pc-odata4"
+    "flows"
   ],
   "templating": {
     "list": [
@@ -879,7 +857,9 @@
     ]
   },
   "timezone": "browser",
-  "title": "Flow Overview",
-  "uid": "dp-flow-overview",
-  "weekStart": "monday"
+  "title": "Overview",
+  "uid": "ghcz5d",
+  "version": 61,
+  "weekStart": "monday",
+  "id": null
 }

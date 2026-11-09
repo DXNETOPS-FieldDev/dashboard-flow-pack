@@ -1,4 +1,4 @@
-# Flow Device Statistics
+# Flow statistics
 
 *Contributed by Espinosa (SE).*
 
@@ -38,5 +38,5 @@ devices.
 
 ## Identity
 
-- uid: `dp-flow-device-statistics`
+- uid: `g6tmr2`
 - file: `dashboards/flow-device-statistics.json`

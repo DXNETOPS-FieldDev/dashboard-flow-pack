@@ -1,11 +1,17 @@
 # Changelog
 
+## 2.0.0 — 2026-11-09
+
+- Built from netops-dashboard-studio `9b70f54`.
+- Dashboards: flow-overview, flow-top-talkers, flow-protocol-analysis, flow-conversations, flow-device-statistics, flow-interface.
+- Verified on Enterprise Grafana: DX NetOps 25.4.12, Grafana 12.4.12, Infinity 4.1.1 (2026-11-09).
+- Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-11-09).
+
 ## 1.1.3 — 2026-10-20
 
 - Enterprise install needs no options when the Grafana has one matching Performance Center datasource: deploy.py picks it and points drill-downs at its host. Use --datasource or --pc-url to override.
 - deploy.py refuses a datasource whose URL does not end at /pc/odata4/api, with instructions, instead of installing dashboards that error.
 - Built from netops-dashboard-studio `fc4187b`.
-- Dashboards: Flow Overview, Flow Top Talkers, Flow Protocol Analysis, Flow Conversations, Flow Device Statistics, Flow Interface.
 - Verified on Enterprise Grafana: DX NetOps 25.4.12, Grafana 12.4.12, Infinity 4.1.1 (2026-10-20).
 - Verified on NetOps Portal (embedded Grafana): DX NetOps 25.4.12, Grafana 12.4.2, Infinity 3.6.0 (2026-10-20).
 

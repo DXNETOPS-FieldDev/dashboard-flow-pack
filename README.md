@@ -4,18 +4,18 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 1.1.3 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 2.0.0 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
 | Dashboard | Screenshot | Description |
 |---|---|---|
-| [Flow Overview](docs/flow-overview.md) | [View](docs/Dashboard-Gallery.md#flow-overview) | Ranks protocols, ToS and talkers by volume — spot high consumption |
-| [Flow Top Talkers](docs/flow-top-talkers.md) | [View](docs/Dashboard-Gallery.md#flow-top-talkers) | Splits talkers into clients and servers — sources vs overloaded targets |
-| [Flow Protocol Analysis](docs/flow-protocol-analysis.md) | [View](docs/Dashboard-Gallery.md#flow-protocol-analysis) | Heat map of volume and flows per protocol — traffic patterns and peak hours |
-| [Flow Conversations](docs/flow-conversations.md) | [View](docs/Dashboard-Gallery.md#flow-conversations) | Filters individual conversations — each one's contribution to bandwidth |
-| [Flow Device Statistics](docs/flow-device-statistics.md) | [View](docs/Dashboard-Gallery.md#flow-device-statistics) | Ranks flow exporters by number of flows — top exporters, and sizing the solution |
-| [Flow Interface](docs/flow-interface.md) | [View](docs/Dashboard-Gallery.md#flow-interface) | Show inbound and outbound protocol trends. |
+| [Overview](docs/flow-overview.md) | [View](docs/Dashboard-Gallery.md#flow-overview) | Ranks protocols, ToS and talkers by volume — spot high consumption |
+| [Top Talkers](docs/flow-top-talkers.md) | [View](docs/Dashboard-Gallery.md#flow-top-talkers) | Splits talkers into clients and servers — sources vs overloaded targets |
+| [Protocol analysis](docs/flow-protocol-analysis.md) | [View](docs/Dashboard-Gallery.md#flow-protocol-analysis) | Heat map of volume and flows per protocol — traffic patterns and peak hours |
+| [Conversations](docs/flow-conversations.md) | [View](docs/Dashboard-Gallery.md#flow-conversations) | Filters individual conversations — each one's contribution to bandwidth |
+| [Flow statistics](docs/flow-device-statistics.md) | [View](docs/Dashboard-Gallery.md#flow-device-statistics) | Ranks flow exporters by number of flows — top exporters, and sizing the solution |
+| [Interface](docs/flow-interface.md) | [View](docs/Dashboard-Gallery.md#flow-interface) | Which protocols fill one interface, inbound and outbound, over time |
 
 Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in [`dashboards/`](dashboards/).
 
@@ -29,15 +29,21 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 1.1.3 | 1.1.3 |
+| Pack | 2.0.0 | 2.0.0 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
 
 Verified:
 
-- **NetOps Portal (embedded Grafana)** (2026-10-20): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
-- **Enterprise Grafana** (2026-10-20): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
+- **NetOps Portal (embedded Grafana)** (2026-11-09): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
+- **Enterprise Grafana** (2026-11-09): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
+
+## Known limitations
+
+- Flow byte totals are summed as `Bytes mul 1.0 with sum`. The OData4 `Bytes` property is a 32-bit integer, so a plain sum wraps negative above 2 GiB; the dashboards avoid that, but any other client of the API can still get wrong totals.
+- Performance Center keeps only about one hour of raw flow history (`defaultRateTimeIntervalSecs`, default 3600), so a time range wider than that shows only the last hour.
+- Tested on DX NetOps 25.4.12 (NetOps Portal Grafana 12.4.2, Enterprise Grafana 12.4.12). Other versions are untested.
 
 ## Install
 
@@ -86,8 +92,8 @@ Set the Portal connection (`PORTAL_HOST`, `PORTAL_USER`, `PORTAL_PASSWORD`, and 
 if your Portal doesn't use 8182/8382) in the util's `dashboard-connection.properties`, then:
 
 ```sh
-# This version (v1.1.3): download the release zip, then import the extracted folder
-unzip dashboard-flow-pack-v1.1.3.zip
+# This version (v2.0.0): download the release zip, then import the extracted folder
+unzip dashboard-flow-pack-v2.0.0.zip
 DATASOURCE_MAP_FILE=datasource-map.json ./netops-dashboard-util.sh --batch import \
   dashboard-flow-pack/deploy/folder-map.json dashboard-flow-pack/dashboards
 

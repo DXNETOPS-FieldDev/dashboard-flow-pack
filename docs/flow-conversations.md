@@ -1,4 +1,4 @@
-# Flow Conversations
+# Conversations
 
 *Contributed by Espinosa (SE).*
 
@@ -28,17 +28,6 @@ the specific conversation(s).
 | Top Conversations by volume (table) | Individual conversations, filterable, sortable |
 | Conversation detail (latency/loss/jitter) | Time series for one selected conversation |
 
-## Using the dashboard
-
-- **Filters:** every filter starts at **All**, which means no filter. Narrow by any combination; the
-  pie charts and the table follow.
-- **Conversations** are listed by name: `source → destination:port (protocol)`. A source or
-  destination port is left out when Performance Center reports it as unknown.
-- **Conversation trend (bottom panel):** opens on the **busiest conversation** that matches your
-  filters, and its title says *Busiest conversation (default)*. Click a conversation name in the
-  table to show that one instead (*Selected conversation*). To go back, open the link icon next to
-  the panel title and choose **Back to busiest conversation**.
-
 ## Requirements
 
 - **Grafana** >=12.0.0
@@ -47,5 +36,5 @@ the specific conversation(s).
 
 ## Identity
 
-- uid: `dp-flow-conversations`
+- uid: `g85qtj`
 - file: `dashboards/flow-conversations.json`

@@ -1,4 +1,4 @@
-# Flow Top Talkers
+# Top Talkers
 
 *Contributed by Espinosa (SE).*
 
@@ -35,5 +35,5 @@ device to look at.
 
 ## Identity
 
-- uid: `dp-flow-top-talkers`
+- uid: `gpgqcr`
 - file: `dashboards/flow-top-talkers.json`

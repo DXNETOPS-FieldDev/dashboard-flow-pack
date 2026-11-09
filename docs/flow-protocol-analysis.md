@@ -1,4 +1,4 @@
-# Flow Protocol Analysis
+# Protocol analysis
 
 *Contributed by Espinosa (SE).*
 
@@ -38,5 +38,5 @@ instance's actual traffic, not a fixed list.
 
 ## Identity
 
-- uid: `dp-flow-protocol-analysis`
+- uid: `g4p7fh`
 - file: `dashboards/flow-protocol-analysis.json`

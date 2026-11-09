@@ -2,8 +2,8 @@
   "__inputs": [
     {
       "name": "DS_PC_ODATA4",
-      "label": "DX NetOps PC OData4",
-      "description": "Infinity datasource for Performance Center OData4, base URL ending at /pc/odata4/api (e.g. <scheme>://<portal-host>/pc/odata4/api). NetOps Portal's built-in 'NetOps OData for Default Tenant' datasource already has this form.",
+      "label": "NetOps OData4",
+      "description": "",
       "type": "datasource",
       "pluginId": "yesoreyeram-infinity-datasource",
       "pluginName": "Infinity"
@@ -11,27 +11,9 @@
   ],
   "__requires": [
     {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "12.0.0"
-    },
-    {
       "type": "datasource",
       "id": "yesoreyeram-infinity-datasource",
       "name": "Infinity",
-      "version": "3.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "piechart",
-      "name": "piechart",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "table",
       "version": ""
     }
   ],
@@ -77,7 +59,7 @@
           "links": [
             {
               "title": "View Conversations for client IP address ${__data.fields.SourceIP}",
-              "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
+              "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
             }
           ],
           "mappings": []
@@ -145,7 +127,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=filter((SourcePort gt DestinationPort))/groupby((SourceIP),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=filter((SourcePort gt DestinationPort))/groupby((SourceIP),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -246,7 +228,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=filter((SourcePort lt DestinationPort))/groupby((SourceIP,SourcePort),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=filter((SourcePort lt DestinationPort))/groupby((SourceIP,SourcePort),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_TopPieCharts}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -336,8 +318,8 @@
                 "id": "links",
                 "value": [
                   {
-                    "title": "View Conversations for client IP address ${__data.fields.SourceIP}",
-                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
+                    "title": "View Conversations for client IP address ${__data.fields[\"Client IP\"]}",
+                    "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields[\"Client IP\"]}"
                   }
                 ]
               }
@@ -372,7 +354,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=filter((SourcePort gt DestinationPort))/groupby((SourceIP),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=filter((SourcePort gt DestinationPort))/groupby((SourceIP),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -456,8 +438,8 @@
                 "id": "links",
                 "value": [
                   {
-                    "title": "View Conversations for server IP address ${__data.fields.SourceIP}",
-                    "url": "/d/dp-flow-conversations/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields.SourceIP}"
+                    "title": "View Conversations for server IP address ${__data.fields[\"Server IP\"]}",
+                    "url": "/d/g85qtj/conversations?${__url_time_range}&timezone=browser&var-_Host=${__data.fields[\"Server IP\"]}"
                   }
                 ]
               }
@@ -492,7 +474,7 @@
           "root_selector": "",
           "source": "url",
           "type": "csv",
-          "url": "/flowconversationmfs?$apply=filter((SourcePort lt DestinationPort))/groupby((SourceIP,SourcePort),aggregate(Bytes with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
+          "url": "/flowconversationmfs?$apply=filter((SourcePort lt DestinationPort))/groupby((SourceIP,SourcePort),aggregate(Bytes mul 1.0 with sum as TotalBytes))&$orderby=TotalBytes desc&$top=${_Top}&resolution=Auto&$format=text/csv&starttime=${__from:date:seconds}&endtime=${__to:date:seconds}",
           "url_options": {
             "data": "",
             "method": "GET"
@@ -521,11 +503,7 @@
   "preload": false,
   "schemaVersion": 42,
   "tags": [
-    "dashboard-flow-pack",
-    "dashboard-pack",
-    "flows",
-    "netflow",
-    "pc-odata4"
+    "flows"
   ],
   "templating": {
     "list": [
@@ -569,7 +547,9 @@
     ]
   },
   "timezone": "browser",
-  "title": "Flow Top Talkers",
-  "uid": "dp-flow-top-talkers",
-  "weekStart": "monday"
+  "title": "Top Talkers",
+  "uid": "gpgqcr",
+  "version": 54,
+  "weekStart": "monday",
+  "id": null
 }
