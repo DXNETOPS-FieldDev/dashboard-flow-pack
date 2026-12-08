@@ -4,7 +4,7 @@ NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow 
 
 > **Generated repository.** This repo is built by [netops-dashboard-factory](https://github.com/DXNETOPS-FieldDev/netops-dashboard-factory) from curated dashboards in netops-dashboard-studio. Do not edit it directly — changes are overwritten on the next release. Open an issue instead.
 
-**Version:** 2.0.2 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
+**Version:** 2.0.3 · **Targets:** enterprise, portal · **Technologies:** netflow, pc-odata4
 
 ## Dashboards
 
@@ -29,15 +29,15 @@ Each dashboard links to its guide in [`docs/`](docs/); the importable JSON is in
 
 | Component | NetOps Portal (embedded Grafana) | Enterprise Grafana |
 |---|---|---|
-| Pack | 2.0.2 | 2.0.2 |
+| Pack | 2.0.3 | 2.0.3 |
 | DX NetOps | 25.4.12 | 25.4.12 |
 | Grafana | 12.4.2 | 12.4.12 |
 | Infinity plugin (`yesoreyeram-infinity-datasource`) | 3.6.0 | 4.1.1 |
 
 Verified:
 
-- **NetOps Portal (embedded Grafana)** (2026-11-09): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
-- **Enterprise Grafana** (2026-11-09): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
+- **NetOps Portal (embedded Grafana)** (2026-12-08): install, rendering, data, links between dashboards, drill-down to Performance Center, embedded view and re-install.
+- **Enterprise Grafana** (2026-12-08): install with deploy.py, rendering, data, links between dashboards, drill-down to Performance Center and re-install.
 
 ## Known limitations
 
@@ -45,9 +45,37 @@ Verified:
 - Performance Center keeps only about one hour of raw flow history (`defaultRateTimeIntervalSecs`, default 3600), so a time range wider than that shows only the last hour.
 - Tested on DX NetOps 25.4.12 (NetOps Portal Grafana 12.4.2, Enterprise Grafana 12.4.12). Other versions are untested.
 
+## Create the datasource
+
+Do this once per Grafana, before installing. If your Grafana already has a datasource of the right type that reaches the same system, skip it and use that one.
+
+1. Open the Grafana you are installing into: for Enterprise Grafana its own address; for NetOps Portal the embedded Grafana (Performance → Grafana Dashboards).
+2. Go to Connections → Data sources → Add new data source.
+3. Choose the type named below, enter the settings, then Save & test.
+4. The name is yours to choose. The installer picks the only matching datasource, or asks which one.
+
+### DX NetOps PC OData4 (`${DS_PC_ODATA4}`)
+
+Type: **Infinity** (plugin `yesoreyeram-infinity-datasource`; install it from Connections → Add new connection if it is missing).
+
+| Setting | Value |
+|---|---|
+| URL | `https://<portal-host>/pc/odata4/api` (add `:<port>` if your Portal does not use 443) |
+| Authentication | Basic authentication: a NetOps Portal user that can read the data, and its password |
+| Allowed hosts | `https://<portal-host>` |
+| Health check (optional) | enable the custom health check, URL `/getSchemaVersion()` |
+
+- On the NetOps Portal's own Grafana the built-in **NetOps OData for Default Tenant** datasource already has this form. Use it, and skip this section.
+- The URL must end at `/pc/odata4/api`: the dashboards' queries start after it. The installer refuses a datasource whose URL does not.
+
 ## Install
 
 Download the latest release zip (or clone this repo), then follow the steps for your target.
+
+**Keep every dashboard's UID unchanged.** Grafana addresses a dashboard by its UID, and every link from one dashboard to another
+(drill-downs included) uses that UID; Grafana has no variable for another dashboard's UID, so a changed UID breaks
+the links. Both installers below keep the UIDs. If you import by hand, leave the UID field on Grafana's import screen
+as it is. Datasources are different: they are chosen per install through the `${DS_*}` inputs.
 
 ### Enterprise Grafana
 
@@ -76,7 +104,7 @@ To run it without questions, set `GRAFANA_URL` and `GRAFANA_SERVICE_ACCOUNT_TOKE
 `GRAFANA_PASSWORD`) first. The folder tree comes from `deploy/folder-map.json`.
 
 Manual alternative: Grafana UI → Dashboards → New → Import → upload a file from `dashboards/`. Grafana
-prompts for each `${DS_*}` input. With a manual import, drill-downs to Performance Center only work
+prompts for each `${DS_*}` input. Keep the UID shown on that screen unchanged. With a manual import, drill-downs to Performance Center only work
 after you set the hidden `pc_url` variable (Dashboard settings → Variables) to your Portal base URL.
 
 ### NetOps Portal (Grafana on NODE)
