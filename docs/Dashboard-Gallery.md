@@ -11,7 +11,7 @@ Entry point to the flow set: traffic over time with the filter chain the other f
 
 **Answers:** Ranks protocols, ToS and talkers by volume — spot high consumption
 
-`ghcz5d` · folder *NetOps Flow* · [dashboard JSON](../dashboards/flow-overview.json) · [guide](flow-overview.md)
+`ghcz5d` · folder *NetOps Flow (Pack)* · [dashboard JSON](../dashboards/flow-overview.json) · [guide](flow-overview.md)
 
 ---
 

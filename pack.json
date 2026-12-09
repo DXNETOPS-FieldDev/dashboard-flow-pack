@@ -1,7 +1,7 @@
 {
   "name": "dashboard-flow-pack",
   "title": "NetOps Flow Analytics Pack",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "NetFlow/IPFIX traffic analysis dashboards for DX NetOps Performance Center flow data (OData4), via the Infinity datasource.",
   "technologies": [
     "netflow",
