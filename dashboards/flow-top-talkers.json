@@ -503,7 +503,8 @@
   "preload": false,
   "schemaVersion": 42,
   "tags": [
-    "flows"
+    "flows",
+    "dashboard-flow-pack"
   ],
   "templating": {
     "list": [
